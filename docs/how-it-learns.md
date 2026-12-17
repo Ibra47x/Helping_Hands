@@ -27,7 +27,7 @@ Nothing starts over.
 7. **A rules change has to earn its place.** The new version is tested on every case of that job type. If any case
    that passed before now fails, or fewer pass, the change is refused and kept aside. Every adopted version is kept as
    its own file, with why it changed and which corrections taught it.
-8. **Everything is logged** in Documents\Claude Archive\Local model log as JSON lines, an open format any tool can
+8. **Everything is logged** in Documents\Claude Archive\Local model log by default (set `LOCAL_MODEL_LOG` to move it) as JSON lines, an open format any tool can
    read. `local.py board` shows each job type over time (passed as written, fixed, redone) beside its rules versions
    and test scores.
 9. **The cheapest model that has earned a job type does it.** A smaller model starts a job type once it passed 9 of

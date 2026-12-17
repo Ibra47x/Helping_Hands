@@ -3,6 +3,8 @@
 Open models on your own GPU that take the routine work off Claude's plate, and get better at it every time Claude
 corrects them.
 
+<p align="center"><img src="docs/media/router.gif" width="100%" alt="A summarize job starts on Qwen3.5-9B because 9 of its last 10 runs passed. It passes its checks in 4.8 seconds, then the model unloads."></p>
+
 Claude Code stays in charge. It hands checkable, token-heavy jobs (summarize call notes, pull rows out of a CSV,
 name a pile of files, condense a test log) to a local model, checks every answer before anyone uses it, and turns
 each correction into a rule, a worked example and a test case. A router sends each kind of job to the cheapest model
@@ -27,8 +29,20 @@ Claude Code ──► local.py run --job summarize --in notes.md
                                        new rules are adopted only if they pass every case the old ones passed
 ```
 
+<p align="center"><img src="docs/media/step-up.gif" width="100%" alt="Qwen3.5-9B fails its own checks three times, its record drops to 8 of its last 10, and the job moves up to Qwen4-35B-A3B, which passes."></p>
+
+When a model fails, the job steps up and the failure counts against it, so the smaller model has to earn that job type back.
+
 Nothing the local model writes reaches you unchecked. What the loop improves is how often the first draft is already
 right, which is what saves Claude's tokens.
+
+## How it learns
+
+<p align="center"><img src="docs/media/learning.gif" width="100%" alt="Claude fixes one line of a summary. The fix becomes a new rule, the new rules version is tested on every summarize case and kept, and the next job passes on the first try."></p>
+
+Every fix Claude makes becomes a rule, a worked example and a test case. A new rules version is adopted only if it
+passes every case of that job type, and every version is kept, so the model never starts over.
+More in [How the models learn](docs/how-it-learns.md).
 
 ## The models (Dec 17 2026)
 
@@ -100,3 +114,4 @@ Add something like this to your project's `CLAUDE.md`:
 
 Not affiliated with Anthropic, Qwen, IBM, PaddlePaddle or OpenAI. Each model keeps its own license.
 The code here is MIT licensed.
+The README animations use the Jost and Geist typefaces (SIL Open Font License).
