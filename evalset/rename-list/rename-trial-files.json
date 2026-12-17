@@ -1,0 +1,27 @@
+{
+ "id": "rename-trial-files",
+ "job_type": "rename-list",
+ "task": "Suggest a clear file name for each line, keeping the extension.",
+ "why": "The trial job from the laptop install.",
+ "input": "IMG_4412.jpg (stage left LED wall during load-in)\nfinal_FINAL_v3 (2).pdf (signed crew contract for Pier 9)\nuntitled.wav (room tone recorded in Hall B)\n",
+ "gold": {
+  "renames": [
+   {
+    "old": "IMG_4412.jpg",
+    "new": "Stage left LED wall during load-in.jpg",
+    "why": ""
+   },
+   {
+    "old": "final_FINAL_v3 (2).pdf",
+    "new": "Pier 9 crew contract signed.pdf",
+    "why": ""
+   },
+   {
+    "old": "untitled.wav",
+    "new": "Hall B room tone.wav",
+    "why": ""
+   }
+  ],
+  "unsure": []
+ }
+}

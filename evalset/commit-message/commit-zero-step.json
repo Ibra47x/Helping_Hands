@@ -1,0 +1,11 @@
+{
+ "id": "commit-zero-step",
+ "job_type": "commit-message",
+ "task": "Write the commit message.",
+ "why": "Short diff; the subject must say what the fix does.",
+ "input": "diff --git a/map/filemap.py b/map/filemap.py\n@@ def sun_centres\n-    step = median(dists)\n+    nz = [d for d in dists if d > 0]\n+    step = median(nz) if nz else 1.0\n",
+ "gold": {
+  "subject": "Fix map hang when files share the same position",
+  "body": "map/filemap.py: the step ignores zero distances, so growth mode always moves on."
+ }
+}

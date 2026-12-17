@@ -1,0 +1,40 @@
+{
+ "id": "classify-mail-subjects",
+ "job_type": "classify",
+ "task": "Label each email subject.",
+ "options": {
+  "labels": "booking,invoice,other"
+ },
+ "why": "A confirmed hold is still a booking; a bank statement is not an invoice.",
+ "input": "Hold for Jan 9 at Hall A? (V1)\nInvoice 26-0014 forwarded to accounting\nRe: Hold for Jan 9 - confirmed, call time 7a\nYour December statement is ready\nCan you cover A2 on the 15th?",
+ "gold": {
+  "results": [
+   {
+    "item": "Hold for Jan 9 at Hall A? (V1)",
+    "label": "booking",
+    "quote": "Hold for Jan 9"
+   },
+   {
+    "item": "Invoice 26-0014 forwarded to accounting",
+    "label": "invoice",
+    "quote": "Invoice 26-0014"
+   },
+   {
+    "item": "Re: Hold for Jan 9 - confirmed, call time 7a",
+    "label": "booking",
+    "quote": "confirmed, call time 7a"
+   },
+   {
+    "item": "Your December statement is ready",
+    "label": "other",
+    "quote": "statement"
+   },
+   {
+    "item": "Can you cover A2 on the 15th?",
+    "label": "booking",
+    "quote": "cover A2 on the 15th"
+   }
+  ],
+  "unsure": []
+ }
+}

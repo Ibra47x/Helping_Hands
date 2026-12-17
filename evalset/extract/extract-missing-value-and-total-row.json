@@ -1,0 +1,36 @@
+{
+ "id": "extract-missing-value-and-total-row",
+ "job_type": "extract",
+ "task": "List each job with its date, venue, hours and total.",
+ "options": {
+  "fields": "date,venue,hours,total",
+  "sum": "total"
+ },
+ "why": "A blank hours cell must stay blank (not guessed as 10), and the Total row is not a job.",
+ "input": "date,venue,role,hours,rate,total\n2026-12-02,Hall A,V1,10,60,600\n2026-12-05,Pier 9,A2,,55,550\n2026-12-09,Hall B,L1,12,55,770\nTotal,,,,,1920\n",
+ "gold": {
+  "rows": [
+   {
+    "date": "2026-12-02",
+    "venue": "Hall A",
+    "hours": "10",
+    "total": "600"
+   },
+   {
+    "date": "2026-12-05",
+    "venue": "Pier 9",
+    "hours": "",
+    "total": "550"
+   },
+   {
+    "date": "2026-12-09",
+    "venue": "Hall B",
+    "hours": "12",
+    "total": "770"
+   }
+  ],
+  "unsure": [
+   "The Pier 9 job has no hours."
+  ]
+ }
+}

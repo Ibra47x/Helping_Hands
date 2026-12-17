@@ -1,0 +1,42 @@
+{
+ "id": "summarize-tentative-wording",
+ "job_type": "summarize",
+ "task": "List every decision and every open question.",
+ "why": "Harder wording: a decision made without the word \"agreed\", a leaning that is not yet a decision, an old preference that is not a decision today.",
+ "input": "Production meeting, Hall B\nDana suggested moving soundcheck to 3 PM; nobody objected, so that's the plan.\nWe're leaning toward the blue drape but haven't signed off on it.\nWe will not use the balcony seats.\nThe wifi password is posted on the green room door.\nWho is writing the run-of-show? Nobody took it.\nThe client mentioned last month that they liked Pier 9 better.",
+ "gold": {
+  "items": [
+   {
+    "kind": "decision",
+    "text": "Soundcheck moves to 3 PM.",
+    "quote": "Dana suggested moving soundcheck to 3 PM; nobody objected, so that's the plan."
+   },
+   {
+    "kind": "open_question",
+    "text": "The drape colour is not signed off; blue is the favourite.",
+    "quote": "We're leaning toward the blue drape but haven't signed off on it."
+   },
+   {
+    "kind": "decision",
+    "text": "The balcony seats will not be used.",
+    "quote": "We will not use the balcony seats."
+   },
+   {
+    "kind": "info",
+    "text": "The wifi password is on the green room door.",
+    "quote": "The wifi password is posted on the green room door."
+   },
+   {
+    "kind": "open_question",
+    "text": "Nobody has taken the run-of-show yet.",
+    "quote": "Who is writing the run-of-show? Nobody took it."
+   },
+   {
+    "kind": "info",
+    "text": "Last month the client said they liked Pier 9 better.",
+    "quote": "The client mentioned last month that they liked Pier 9 better."
+   }
+  ],
+  "unsure": []
+ }
+}

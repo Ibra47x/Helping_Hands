@@ -1,0 +1,42 @@
+{
+ "id": "summarize-trial-call-notes",
+ "job_type": "summarize",
+ "task": "List every decision and every open question, one line each.",
+ "why": "The trial job from the laptop install (Dec 16). The model filed the crew parking line as a decision; it is information.",
+ "input": "# Call with the venue team, Tuesday\n\n- We agreed the LED wall goes stage left, not center.\n- Load-in moves from 7 AM to 9 AM because the dock is booked.\n- Still open: does the client want a confidence monitor for the speaker?\n- We agreed two A2s instead of one.\n- Still open: who provides the playback laptop, us or the client?\n- Parking for crew is in Lot C, validated.\n",
+ "gold": {
+  "items": [
+   {
+    "kind": "decision",
+    "text": "The LED wall goes stage left, not center.",
+    "quote": "We agreed the LED wall goes stage left, not center."
+   },
+   {
+    "kind": "decision",
+    "text": "Load-in moves from 7 AM to 9 AM because the dock is booked.",
+    "quote": "Load-in moves from 7 AM to 9 AM because the dock is booked."
+   },
+   {
+    "kind": "open_question",
+    "text": "Whether the client wants a confidence monitor for the speaker.",
+    "quote": "Still open: does the client want a confidence monitor for the speaker?"
+   },
+   {
+    "kind": "decision",
+    "text": "Two A2s instead of one.",
+    "quote": "We agreed two A2s instead of one."
+   },
+   {
+    "kind": "open_question",
+    "text": "Who provides the playback laptop, us or the client.",
+    "quote": "Still open: who provides the playback laptop, us or the client?"
+   },
+   {
+    "kind": "info",
+    "text": "Crew parking is in Lot C, validated.",
+    "quote": "Parking for crew is in Lot C, validated."
+   }
+  ],
+  "unsure": []
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "extract-from-email-prose",
+ "job_type": "extract",
+ "task": "List the unpaid invoices with number, client and amount.",
+ "options": {
+  "fields": "number,client,amount",
+  "sum": "amount"
+ },
+ "why": "Values in running text, and a paid invoice that must be left out.",
+ "input": "Hi Sam, quick recap of what's still unpaid: invoice 26-0011 for Northlight comes to $1,450, and 26-0013 for Brightway is $900. The older one, 26-0009, was paid on Nov 2, so ignore it.",
+ "gold": {
+  "rows": [
+   {
+    "number": "26-0011",
+    "client": "Northlight",
+    "amount": "$1,450"
+   },
+   {
+    "number": "26-0013",
+    "client": "Brightway",
+    "amount": "$900"
+   }
+  ],
+  "unsure": []
+ }
+}

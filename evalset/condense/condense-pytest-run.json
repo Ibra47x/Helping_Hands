@@ -1,0 +1,25 @@
+{
+ "id": "condense-pytest-run",
+ "job_type": "condense",
+ "task": "Condense this test run to what failed.",
+ "why": "Two failures among passes; names must be copied exactly.",
+ "input": "collected 6 items\n\ntests/test_map.py::test_growth PASSED\ntests/test_map.py::test_layout PASSED\nFAILED tests/test_local.py::test_budget - AssertionError: assert 2 == 0 (test_local.py:88)\ntests/test_local.py::test_check PASSED\nFAILED tests/test_local.py::test_idle - TimeoutError: idle did not return in 30 s (test_local.py:112)\ntests/test_viewer.py::test_links PASSED\n\n2 failed, 4 passed in 41.2s",
+ "gold": {
+  "failures": [
+   {
+    "test": "tests/test_local.py::test_budget",
+    "error": "The budget assertion failed: 2 was not 0.",
+    "where": "test_local.py:88",
+    "quote": "FAILED tests/test_local.py::test_budget - AssertionError: assert 2 == 0 (test_local.py:88)"
+   },
+   {
+    "test": "tests/test_local.py::test_idle",
+    "error": "idle did not return within 30 seconds.",
+    "where": "test_local.py:112",
+    "quote": "FAILED tests/test_local.py::test_idle - TimeoutError: idle did not return in 30 s (test_local.py:112)"
+   }
+  ],
+  "summary": "2 of 6 tests failed, both in test_local.py.",
+  "unsure": []
+ }
+}

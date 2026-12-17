@@ -1,0 +1,32 @@
+{
+ "id": "rename-near-duplicates-no-extension",
+ "job_type": "rename-list",
+ "task": "Suggest a clear file name for each line, keeping the extension.",
+ "why": "Two near-identical files that must not collide, a file with no extension, and an upper-case extension to keep.",
+ "input": "scan0001.pdf (W-9 form for Northlight)\nscan0002.pdf (W-9 form for Brightway)\nREADME (setup notes for the backup job)\nIMG_0001.HEIC (receipt for the Lot C parking)",
+ "gold": {
+  "renames": [
+   {
+    "old": "scan0001.pdf",
+    "new": "Northlight W-9 form.pdf",
+    "why": ""
+   },
+   {
+    "old": "scan0002.pdf",
+    "new": "Brightway W-9 form.pdf",
+    "why": ""
+   },
+   {
+    "old": "README",
+    "new": "Backup job setup notes",
+    "why": ""
+   },
+   {
+    "old": "IMG_0001.HEIC",
+    "new": "Lot C parking receipt.HEIC",
+    "why": ""
+   }
+  ],
+  "unsure": []
+ }
+}
